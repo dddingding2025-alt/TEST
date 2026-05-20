@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.codex/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Data and generated artifacts are intentionally not versioned.
+data/raw/
+data/processed/
+data/results/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# External baselines should be cloned on the runner.
+external/baselines/
+
+# Local reports can be regenerated from uploaded metrics.
+to_human/*.html
+to_human/*.pdf

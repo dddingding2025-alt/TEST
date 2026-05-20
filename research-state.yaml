@@ -1,0 +1,70 @@
+project:
+  title: "N1-Aware Spectral-Temporal Contextual Sleep Staging"
+  question: "Can explicit spectral-temporal context and N1-aware optimization improve macro-F1 and N1 F1 on Sleep-EDF-20/78 beyond current full-signal SOTA?"
+  status: active
+  started: "2026-05-20"
+  domain: "EEG sleep staging"
+
+literature:
+  key_papers:
+    - id: "eldele2021attnsleep"
+      title: "An Attention-based Deep Learning Approach for Sleep Stage Classification with Single-Channel EEG"
+      authors: "Eldele et al."
+      year: 2021
+      relevance: "Strong single-channel Sleep-EDF baseline; combines multiresolution CNN and temporal attention."
+    - id: "mass2026"
+      title: "Resource-Efficient Sleep Staging via Multi-Level Masking and Prompt Learning"
+      authors: "AnsonAiTRAY et al."
+      year: 2026
+      relevance: "Current target SOTA for Sleep-EDF-20 and Sleep-EDF-78 full-signal evaluation."
+  open_problems:
+    - "N1 remains the weakest class due to rarity, stage-transition ambiguity, and weak single-epoch evidence."
+    - "Many reported gains optimize accuracy while under-reporting N1 F1 and transition errors."
+  evidence_gaps:
+    - "Need a controlled ablation separating class imbalance, long context, spectral representation, and transition modeling."
+
+hypotheses:
+  - id: H1
+    statement: "Class-balanced focal or logit-adjusted loss improves N1 F1 without reducing macro-F1 by more than 0.5 points."
+    status: pending
+    motivation: "N1 is underrepresented and often overwhelmed by W/N2 losses."
+    parent: null
+    priority: high
+  - id: H2
+    statement: "Longer context windows improve N1 boundary decisions compared with single-epoch prediction."
+    status: pending
+    motivation: "N1 is a transitional stage whose label often depends on surrounding sleep structure."
+    parent: null
+    priority: high
+  - id: H3
+    statement: "A compact spectral branch stabilizes local epoch representation and improves macro-F1 over raw-only encoding."
+    status: pending
+    motivation: "Sleep stage cues are frequency-specific; direct 30-second convolution may be inefficient."
+    parent: null
+    priority: medium
+  - id: H4
+    statement: "Auxiliary transition prediction reduces N1 confusion near W/N2/REM boundaries."
+    status: pending
+    motivation: "Transition labels force representations to encode temporal boundary information."
+    parent: null
+    priority: medium
+
+experiments:
+  proxy_metric: "macro-F1, with N1 F1 as secondary gate"
+  baseline_value: null
+  best_value: null
+  total_runs: 0
+  trajectory: []
+
+outer_loop:
+  cycle: 0
+  last_direction: bootstrap
+  last_reflection: "Workspace initialized with literature, code skeleton, protocols, and reproducible metrics."
+
+workspace:
+  findings: "findings.md"
+  log: "research-log.md"
+  literature_dir: "literature/"
+  experiments_dir: "experiments/"
+  to_human_dir: "to_human/"
+  paper_dir: "paper/"

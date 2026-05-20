@@ -1,0 +1,35 @@
+seed: 20260520
+dataset:
+  name: sleep-edf-20
+  processed_dir: data/processed/sleep-edf
+  subject_glob: "SC*.npz"
+  max_subjects: null
+  context: 21
+  sample_rate: 100
+  epoch_seconds: 30
+  labels: ["W", "N1", "N2", "N3", "REM"]
+split:
+  mode: loso
+  fold: 0
+model:
+  raw_channels: 1
+  base_channels: 64
+  spectral_bins: 32
+  hidden_dim: 128
+  context_layers: 2
+  dropout: 0.1
+  use_spectral: true
+  use_transition_head: true
+training:
+  device: auto
+  epochs: 20
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.01
+  loss: n1_focal
+  focal_gamma: 2.0
+  n1_weight: 2.0
+  transition_loss_weight: 0.15
+  num_workers: 0
+output:
+  dir: data/results/sleep_edf20_full

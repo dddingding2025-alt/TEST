@@ -1,0 +1,7 @@
+extends: configs/sleep_edf20_full.yaml
+model:
+  use_spectral: false
+  use_transition_head: false
+training:
+  loss: cross_entropy
+  transition_loss_weight: 0.0
